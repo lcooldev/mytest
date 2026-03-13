@@ -1,2 +1,972 @@
-hoge
-hogehoge
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>永遠の都、ローマへ — Roma Eterna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf7f2;
+    --terracotta: #c4622d;
+    --terracotta-light: #d4774a;
+    --gold: #b8963e;
+    --gold-light: #d4ac5a;
+    --charcoal: #2a2420;
+    --mid-brown: #5c4a3a;
+    --light-brown: #8a7060;
+    --parchment: #ede5d0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif JP', serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(196,98,45,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 30%, rgba(184,150,62,0.15) 0%, transparent 50%),
+      linear-gradient(160deg, #1a1410 0%, #2a2420 40%, #1e1a16 100%);
+  }
+
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8963e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  /* Decorative arch */
+  .hero-arch {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    border-radius: 300px 300px 0 0;
+    border: 1px solid rgba(184,150,62,0.15);
+    border-bottom: none;
+  }
+  .hero-arch::before {
+    content: '';
+    position: absolute;
+    inset: 20px 20px 0;
+    border-radius: 280px 280px 0 0;
+    border: 1px solid rgba(184,150,62,0.08);
+    border-bottom: none;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    animation: fadeUp 1.4s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 200;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(245,240,232,0.65);
+    letter-spacing: 0.15em;
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+
+  .hero-cta:hover {
+    color: var(--charcoal);
+  }
+  .hero-cta:hover::before { transform: scaleX(1); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,240,232,0.4);
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(184,150,62,0.6), transparent);
+    animation: grow 2.5s ease-in-out infinite;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    background: var(--warm-white);
+    padding: 8rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .intro-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    padding-top: 0.5rem;
+  }
+
+  .intro-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.35;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-text h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .intro-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--mid-brown);
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 2.5rem 0;
+  }
+
+  /* ── HIGHLIGHTS ── */
+  .highlights-section {
+    background: var(--parchment);
+    padding: 7rem 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 5rem;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.2;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .highlight-card {
+    position: relative;
+    padding: 3.5rem 2.5rem;
+    border: 1px solid rgba(92,74,58,0.12);
+    background: var(--warm-white);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: default;
+  }
+
+  .highlight-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(42,36,32,0.12);
+    z-index: 2;
+  }
+
+  .highlight-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(196,98,45,0.08);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+
+  .highlight-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .highlight-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+
+  .highlight-card p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--light-brown);
+    font-weight: 300;
+  }
+
+  .highlight-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--terracotta);
+    color: var(--terracotta);
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  /* ── HOTELS ── */
+  .hotels-section {
+    background: var(--charcoal);
+    padding: 8rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hotels-section::before {
+    content: 'HOTEL';
+    position: absolute;
+    top: 4rem;
+    right: -2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 12rem;
+    font-weight: 600;
+    color: rgba(184,150,62,0.04);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .hotels-section .section-title { color: var(--cream); }
+  .hotels-section .section-eyebrow { color: var(--gold-light); }
+
+  .hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hotel-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,150,62,0.15);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.4s;
+  }
+
+  .hotel-card:hover {
+    background: rgba(184,150,62,0.06);
+    border-color: rgba(184,150,62,0.35);
+    transform: translateY(-4px);
+  }
+
+  .hotel-tier {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hotel-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .hotel-location {
+    font-size: 0.8rem;
+    color: var(--light-brown);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hotel-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .hotel-features li {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.6);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 300;
+  }
+
+  .hotel-features li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .hotel-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+  }
+
+  .hotel-price span {
+    font-size: 0.8rem;
+    color: var(--light-brown);
+    font-family: 'Noto Serif JP', serif;
+  }
+
+  .hotel-cta {
+    display: block;
+    margin-top: 1.5rem;
+    text-align: center;
+    padding: 0.8rem;
+    border: 1px solid rgba(184,150,62,0.3);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .hotel-cta:hover {
+    background: var(--gold);
+    color: var(--charcoal);
+    border-color: var(--gold);
+  }
+
+  .hotel-card.featured {
+    border-color: rgba(184,150,62,0.4);
+    background: rgba(184,150,62,0.07);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.7rem;
+    text-transform: uppercase;
+  }
+
+  /* ── SEASONS ── */
+  .seasons-section {
+    background: var(--warm-white);
+    padding: 8rem 2rem;
+  }
+
+  .seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .season-item {
+    padding: 3rem 2rem;
+    border-right: 1px solid rgba(92,74,58,0.1);
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .season-item:last-child { border-right: none; }
+  .season-item:hover { background: var(--parchment); }
+
+  .season-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .season-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .season-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--charcoal);
+  }
+
+  .season-item p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--light-brown);
+    font-weight: 300;
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: linear-gradient(135deg, var(--terracotta) 0%, #a0502a 100%);
+    padding: 7rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    position: absolute;
+    top: -3rem;
+    left: 5%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: white;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.4;
+    position: relative;
+  }
+
+  .quote-attr {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--parchment);
+    padding: 8rem 2rem;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    color: var(--mid-brown);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 1.1rem 3rem;
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: #a0502a; }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 1.1rem 3rem;
+    border: 1px solid var(--mid-brown);
+    color: var(--mid-brown);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    background: var(--mid-brown);
+    color: white;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(245,240,232,0.4);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer .logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(26,20,16,0);
+    transition: background 0.4s, padding 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(26,20,16,0.95);
+    padding: 1rem 3rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.35em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  @keyframes grow {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.3; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .intro { grid-template-columns: 1fr; gap: 2rem; padding: 5rem 1.5rem; }
+    .highlights-grid { grid-template-columns: 1fr; }
+    .hotels-grid { grid-template-columns: 1fr; }
+    .seasons-grid { grid-template-columns: repeat(2,1fr); }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .seasons-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">ROMA ETERNA</a>
+  <ul class="nav-links">
+    <li><a href="#highlights">観光スポット</a></li>
+    <li><a href="#hotels">ホテル</a></li>
+    <li><a href="#seasons">旅のシーズン</a></li>
+    <li><a href="#plan">旅を計画する</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-arch"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Roma Eterna — 永遠の都</p>
+    <h1 class="hero-title">
+      <em>Roma</em><br>ローマ
+    </h1>
+    <p class="hero-subtitle">二千年の歴史が、今もここに生きている</p>
+    <a href="#highlights" class="hero-cta">旅をはじめる</a>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section style="background: var(--warm-white);">
+  <div class="intro fade-in">
+    <div>
+      <p class="intro-label">About Rome</p>
+    </div>
+    <div class="intro-text">
+      <h2>帝国の栄光と、<br><em>芸術と美食の街</em></h2>
+      <div class="divider"></div>
+      <p>ローマは、世界で最も多くの遺産を持つ都市のひとつ。コロッセオやフォロ・ロマーノが語る古代の栄光、バチカン美術館が秘める芸術の宝、そして路地裏に佇む小さなトラットリアの温かさ——すべてが重なり合い、他のどこにもない唯一の体験を生み出しています。</p>
+      <p style="margin-top:1rem;">ローマに費やせる時間は決して多くないかもしれません。でも一度その石畳を歩けば、この街があなたの中に永遠に生き続けることになるでしょう。</p>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights-section" id="highlights">
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Highlights</p>
+    <h2 class="section-title">訪れるべき<br>ローマの名所</h2>
+  </div>
+
+  <div class="highlights-grid">
+    <div class="highlight-card fade-in">
+      <div class="highlight-number">01</div>
+      <div class="highlight-icon">🏛️</div>
+      <h3>コロッセオ</h3>
+      <p>西暦80年に完成した古代ローマ最大の円形闘技場。約5万人を収容した会場の迫力は、二千年後の今も圧倒的です。予約は必須。</p>
+      <span class="highlight-tag">古代遺跡</span>
+    </div>
+    <div class="highlight-card fade-in" style="transition-delay:0.1s">
+      <div class="highlight-number">02</div>
+      <div class="highlight-icon">🎨</div>
+      <h3>バチカン美術館</h3>
+      <p>ミケランジェロが描いたシスティーナ礼拝堂の天井画、ラファエロの「アテネの学堂」——人類の芸術が一堂に会する世界有数の美術館。</p>
+      <span class="highlight-tag">世界遺産・芸術</span>
+    </div>
+    <div class="highlight-card fade-in" style="transition-delay:0.2s">
+      <div class="highlight-number">03</div>
+      <div class="highlight-icon">⛲</div>
+      <h3>トレヴィの泉</h3>
+      <p>バロック彫刻の傑作。コインを投げれば「もう一度ローマへ戻れる」という言い伝えとともに、世界中の旅人が集う場所。夜は一段と幻想的。</p>
+      <span class="highlight-tag">バロック建築</span>
+    </div>
+    <div class="highlight-card fade-in">
+      <div class="highlight-number">04</div>
+      <div class="highlight-icon">🏟️</div>
+      <h3>フォロ・ロマーノ</h3>
+      <p>ローマ帝国の政治・経済の中心地だった遺跡群。元老院跡や神殿の柱が今も残り、かつての繁栄を感じながら歩けます。</p>
+      <span class="highlight-tag">古代遺跡</span>
+    </div>
+    <div class="highlight-card fade-in" style="transition-delay:0.1s">
+      <div class="highlight-number">05</div>
+      <div class="highlight-icon">🕌</div>
+      <h3>パンテオン</h3>
+      <p>紀元前27年創建、現在の姿は2世紀のもの。完璧な球体を内包するドームと、天窓から差し込む光は言葉を失う美しさ。入場料不要（一部時間帯）。</p>
+      <span class="highlight-tag">建築の奇跡</span>
+    </div>
+    <div class="highlight-card fade-in" style="transition-delay:0.2s">
+      <div class="highlight-number">06</div>
+      <div class="highlight-icon">🌄</div>
+      <h3>スペイン広場</h3>
+      <p>映画『ローマの休日』で知られる135段の階段と、カフェやブティックが並ぶ洗練されたエリア。地元ローマっ子も集う憩いの場。</p>
+      <span class="highlight-tag">カルチャー</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section class="hotels-section" id="hotels">
+  <div class="section-header fade-in" style="margin-bottom:4rem;">
+    <p class="section-eyebrow">Accommodation</p>
+    <h2 class="section-title">ローマのホテル</h2>
+  </div>
+
+  <div class="hotels-grid">
+    <!-- Luxury -->
+    <div class="hotel-card featured fade-in">
+      <div class="featured-badge">おすすめ</div>
+      <p class="hotel-tier">✦ Luxury</p>
+      <h3>Hotel de Russie</h3>
+      <p class="hotel-location">📍 スペイン広場エリア</p>
+      <ul class="hotel-features">
+        <li>スパ＆フィットネス完備</li>
+        <li>テラス付きレストラン</li>
+        <li>バチカンへ徒歩圏内</li>
+        <li>コンシェルジュサービス</li>
+      </ul>
+      <div class="hotel-price">¥120,000〜 <span>/ 泊（2名）</span></div>
+      <a href="#plan" class="hotel-cta">詳細・予約</a>
+    </div>
+
+    <!-- Mid-range -->
+    <div class="hotel-card fade-in" style="transition-delay:0.1s">
+      <p class="hotel-tier">◆ Boutique</p>
+      <h3>Relais Monti</h3>
+      <p class="hotel-location">📍 コロッセオ近く</p>
+      <ul class="hotel-features">
+        <li>歴史的建造物を改装</li>
+        <li>ルーフトップバー</li>
+        <li>朝食付きプランあり</li>
+        <li>家族経営の温かみ</li>
+      </ul>
+      <div class="hotel-price">¥42,000〜 <span>/ 泊（2名）</span></div>
+      <a href="#plan" class="hotel-cta">詳細・予約</a>
+    </div>
+
+    <!-- Budget -->
+    <div class="hotel-card fade-in" style="transition-delay:0.2s">
+      <p class="hotel-tier">◇ Value</p>
+      <h3>Trastevere Inn</h3>
+      <p class="hotel-location">📍 トラステヴェレ地区</p>
+      <ul class="hotel-features">
+        <li>地元の雰囲気たっぷり</li>
+        <li>テラス付きルーム有</li>
+        <li>市場・飲食店が徒歩圏</li>
+        <li>無料Wi-Fi</li>
+      </ul>
+      <div class="hotel-price">¥18,000〜 <span>/ 泊（2名）</span></div>
+      <a href="#plan" class="hotel-cta">詳細・予約</a>
+    </div>
+  </div>
+
+  <!-- Hotel Tips -->
+  <div style="max-width:800px; margin: 4rem auto 0; text-align:center; padding: 2.5rem; border: 1px solid rgba(184,150,62,0.15);" class="fade-in">
+    <p style="font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.3em; color:var(--gold-light); text-transform:uppercase; margin-bottom:1rem;">Booking Tips</p>
+    <p style="color:rgba(245,240,232,0.65); font-size:0.9rem; line-height:1.9; font-weight:300;">ローマの宿泊は特に春・夏（3〜9月）に需要が高まります。コロッセオやバチカン周辺のホテルは人気エリアのため、<strong style="color:var(--cream);">3ヶ月前</strong>の予約がおすすめ。歴史地区（チェントロ・ストーリコ）への徒歩アクセスを重視するか、地元感のあるトラステヴェレ地区かで選ぶと選びやすくなります。</p>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section class="seasons-section" id="seasons">
+  <div class="section-header fade-in">
+    <p class="section-eyebrow">Best Season</p>
+    <h2 class="section-title">ローマを旅する<br>ベストシーズン</h2>
+  </div>
+
+  <div class="seasons-grid">
+    <div class="season-item fade-in">
+      <div class="season-icon">🌸</div>
+      <p class="season-name">Spring</p>
+      <h3>春（3〜5月）</h3>
+      <p>気候が最も快適な季節。混雑が少なく、街全体が花に包まれる。観光のベストシーズン。</p>
+    </div>
+    <div class="season-item fade-in" style="transition-delay:0.1s">
+      <div class="season-icon">☀️</div>
+      <p class="season-name">Summer</p>
+      <h3>夏（6〜8月）</h3>
+      <p>日中は35℃超えの日も。観光客は多いが、夜のローマは格別。早朝行動がコツ。</p>
+    </div>
+    <div class="season-item fade-in" style="transition-delay:0.2s">
+      <div class="season-icon">🍂</div>
+      <p class="season-name">Autumn</p>
+      <h3>秋（9〜11月）</h3>
+      <p>夏の喧騒が落ち着き、涼しく過ごしやすい。ブドウ収穫期でワインが最高においしい季節。</p>
+    </div>
+    <div class="season-item fade-in" style="transition-delay:0.3s">
+      <div class="season-icon">❄️</div>
+      <p class="season-name">Winter</p>
+      <h3>冬（12〜2月）</h3>
+      <p>観光客が少なく、主要スポットを独り占めできる穴場シーズン。クリスマスのライトアップが美しい。</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section fade-in">
+  <p class="quote-text">「ローマは、一生かけても語り尽くせない都市だ」</p>
+  <p class="quote-attr">— ゲーテ『イタリア紀行』より</p>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="plan">
+  <div class="fade-in">
+    <p class="section-eyebrow">Plan Your Trip</p>
+    <h2>あなたのローマへ、<br>さあ出発しましょう</h2>
+    <p>フライト、ホテル、ツアープランまで — すべてのご相談をお受けしています</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn-primary">旅行プランを相談する</a>
+      <a href="#hotels" class="btn-secondary">ホテルを選ぶ</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="logo">ROMA ETERNA</p>
+  <p>© 2026 Roma Eterna Travel Guide. すべての旅人のために。</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
